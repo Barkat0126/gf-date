@@ -57,6 +57,15 @@ function showScreen(screenNumber) {
   }
 }
 
+// Scroll input into view when mobile keyboard opens
+document.querySelectorAll('input').forEach((input) => {
+  input.addEventListener('focus', () => {
+    setTimeout(() => {
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 300);
+  });
+});
+
 // Screen 1 -> Screen 2
 document.getElementById('startBtn').addEventListener('click', () => {
   showScreen(2);
