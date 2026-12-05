@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Special Question For You ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating Hearts & Sparkles Canvas -->
+  <canvas id="heartsCanvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Ambient Glows -->
+  <div class="bg-glows" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <!-- Main Single-Page App -->
+  <main class="app-shell">
+    <section class="glass-card" id="mainCard" aria-live="polite">
+      <!-- Progress Indicator -->
+      <nav class="progress-bar" id="progressBar" aria-label="Proposal steps">
+        <span class="dot active" data-step="1"></span>
+        <span class="dot" data-step="2"></span>
+        <span class="dot" data-step="3"></span>
+        <span class="dot" data-step="4"></span>
+      </nav>
+
+      <!-- SCREEN 1: Welcome Screen -->
+      <article class="screen active" id="screen1">
+        <div class="floating-emblem" aria-hidden="true">🌸💖✨</div>
+        <h1 class="title">Hey Beautiful! ❤️</h1>
+        <p class="subtitle">I have something special for you...</p>
+        <button type="button" class="btn btn-primary" id="startBtn">
+          Let's Begin 💕
+        </button>
+      </article>
+
+      <!-- SCREEN 2: Ask Her Name -->
+      <article class="screen" id="screen2">
+        <div class="badge">💌 Step 1 of 3</div>
+        <h2 class="title">First, tell me your <span class="highlight">beautiful</span> name?</h2>
+        <div class="input-group">
+          <input
+            type="text"
+            id="herNameInput"
+            placeholder="Enter your name..."
+            autocomplete="off"
+            maxlength="30"
+          />
+          <span class="error-msg" id="nameError">Please enter your name first 💕</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="toScreen3Btn">
+          Continue →
+        </button>
+      </article>
+
+      <!-- SCREEN 3: Date Planning -->
+      <article class="screen" id="screen3">
+        <div class="badge">✨ Step 2 of 3</div>
+        <h2 class="title">
+          Let's plan something special, <span class="highlight" id="planName"></span> ❤️
+        </h2>
+
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="datePicker">Preferred Date</label>
+            <input type="date" id="datePicker" />
+          </div>
+          <div class="input-group">
+            <label for="timePicker">Preferred Time</label>
+            <input type="time" id="timePicker" value="19:00" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="meetingPlaceInput">Meeting Place</label>
+          <input
+            type="text"
+            id="meetingPlaceInput"
+            placeholder="e.g., Central Park, Your favorite cafe..."
+            autocomplete="off"
+            maxlength="60"
+          />
+        </div>
+
+        <div class="input-group">
+          <label>Date Activity</label>
+          <div class="activity-grid" id="activityGrid">
+            <button type="button" class="activity-chip" data-activity="☕ Coffee Date">
+              ☕ Coffee Date
+            </button>
+            <button type="button" class="activity-chip" data-activity="🍽️ Dinner Date">
+              🍽️ Dinner Date
+            </button>
+            <button type="button" class="activity-chip" data-activity="🎬 Movie Date">
+              🎬 Movie Date
+            </button>
+            <button type="button" class="activity-chip" data-activity="🚗 Long Drive">
+              🚗 Long Drive
+            </button>
+            <button type="button" class="activity-chip chip-wide" data-activity="🌹 Surprise Date">
+              🌹 Surprise Date
+            </button>
+          </div>
+        </div>
+
+        <span class="error-msg" id="planError">Please fill in all details &amp; pick an activity 💕</span>
+
+        <button type="button" class="btn btn-primary" id="toScreen4Btn">
+          Continue →
+        </button>
+      </article>
+
+      <!-- SCREEN 4: The Final Proposal -->
+      <article class="screen" id="screen4">
+        <div class="heart-beat" aria-hidden="true">❤️</div>
+        <p class="eyebrow"><span id="proposalName"></span>, I have one special question for you...</p>
+        <h2 class="title">Will you go on a date with me? ❤️</h2>
+        <p class="subtitle">I promise to make it a beautiful and memorable day.</p>
+
+        <div class="proposal-buttons" id="proposalButtons">
+          <button type="button" class="btn btn-yes" id="yesBtn">YES ❤️</button>
+          <button type="button" class="btn btn-no" id="noBtn">NO 🙈</button>
+        </div>
+      </article>
+
+      <!-- SCREEN 5: YES Celebration -->
+      <article class="screen" id="screen5">
+        <div class="celebrate-heart" aria-hidden="true">❤️</div>
+        <h2 class="title celebrate-title">YAYYYYY! ❤️🥹</h2>
+        <p class="subtitle">
+          <span class="highlight" id="celebrateName"></span>, you just made me the happiest person!
+        </p>
+
+        <div class="details-card">
+          <div class="detail-row">
+            <span class="detail-label">📅 Date</span>
+            <span class="detail-value" id="finalDate"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">⏰ Time</span>
+            <span class="detail-value" id="finalTime"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">📍 Meeting Place</span>
+            <span class="detail-value" id="finalPlace"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">✨ Activity</span>
+            <span class="detail-value" id="finalActivity"></span>
+          </div>
+        </div>
+
+        <p class="final-message">Can't wait to spend a beautiful day with you. ❤️</p>
+      </article>
+    </section>
+
+    <footer class="app-footer">Made with endless ❤️ by Aftab, just for you.</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
